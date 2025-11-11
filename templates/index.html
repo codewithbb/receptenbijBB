@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Recepten</title>
+</head>
+<body>
+    <h1>Recepten</h1>
+    {% for recept in recepten %}
+        <h2>{{ recept.titel }}</h2>
+        <p>{{ recept.beschrijving }}</p>
+        <h3>Ingrediënten:</h3>
+        <ul>
+        {% for ingr in recept.ingredienten %}
+            <li>{{ ingr.hoeveelheid }} {{ ingr.eenheid }} {{ ingr.naam }}</li>
+        {% endfor %}
+        </ul>
+        <h3>Bereidingswijze:</h3>
+        <ol>
+        {% for stap in recept.bereidingswijze %}
+            <li>{{ stap.omschrijving }}</li>
+        {% endfor %}
+        </ol>
+        <hr>
+    {% endfor %}
+</body>
+</html>

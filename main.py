@@ -2,6 +2,10 @@ from ingredient import Ingredient
 from bereidingsstap import Bereidingsstap
 from recept import Recept
 import pandas as pd
+from flask import Flask, render_template
+
+app = Flask(__name__)
+
 
 def ReceptenLezen(bestand):
     df = pd.read_csv(bestand, sep=';', encoding='utf-8')
@@ -41,8 +45,12 @@ def ReceptenLezen(bestand):
 
     return recepten_lijst
 
-
-if __name__ == "__main__":
+@app.route('/')
+def index():
     recepten = ReceptenLezen('recepten.csv')
+    return render_template('index.html', recepten=recepten)
 
-    recepten[1].ToonRecept()
+if __name__ == '__main__':
+    app.run(debug=True)
+
+
