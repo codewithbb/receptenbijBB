@@ -3,12 +3,12 @@ from bereidingsstap import Bereidingsstap
 
 
 class Recept:
-    def __init__(self, titel, beschrijving, waardering, bereidingstijd, aantalpersonen):
+    def __init__(self, titel, beschrijving):
         self.titel = titel
         self.beschrijving = beschrijving
-        self.waardering = waardering
-        self.bereidingstijd = bereidingstijd
-        self.aantalpersonen = aantalpersonen
+       # self.waardering = waardering
+       # self.bereidingstijd = bereidingstijd
+       # self.aantalpersonen = aantalpersonen
         self.ingredienten = []
         self.bereidingswijze = []
 
@@ -20,10 +20,10 @@ class Recept:
 
     def ToonRecept(self):
         print(self.titel)
-        print("Waardering: ", self.waardering)
+       # print("Waardering: ", self.waardering)
         print(self.beschrijving)
-        print("Bereidingstijd: ", self.bereidingstijd)
-        print("Recept voor: ", self.aantalpersonen)
+       # print("Bereidingstijd: ", self.bereidingstijd)
+       # print("Recept voor: ", self.aantalpersonen)
         print("\nIngrediënten:")
         for ingr in self.ingredienten:
             print("- ", ingr.hoeveelheid, " ", ingr.eenheid, " ", ingr.naam)

@@ -1,16 +1,48 @@
 from ingredient import Ingredient
 from bereidingsstap import Bereidingsstap
 from recept import Recept
+import pandas as pd
+
+def ReceptenLezen(bestand):
+    df = pd.read_csv(bestand, sep=';', encoding='utf-8')
+    df.columns = df.columns.str.strip()
+    recepten_lijst = []
+
+    for index, row in df.iterrows():
+        recept = Recept(row['titel'], row['beschrijving'])
+
+        for ingr in str(row['ingredienten']).split(';'):
+            parts = ingr.strip().split(' ')
+            if not parts:
+                continue
+
+            try:
+                hoeveelheid_num = float(parts[0])
+                parts = parts[1:]
+            except ValueError:
+                hoeveelheid_num = 0
+            
+            if len(parts) > 1:
+                eenheid = parts[0]
+                naam = ' '.join(parts[1:])
+            else:
+                eenheid = ""
+                naam = ' '.join(parts)
+
+            recept.VoegIngredientToe(Ingredient(naam, hoeveelheid_num, eenheid))
+
+        for stap in str(row['bereidingswijze']).split(';'):
+            stap = stap.strip()
+            if ':' in stap:
+                volgorde, omschrijving = stap.split(':', 1)
+                recept.VoegStapToe(Bereidingsstap(int(volgorde), omschrijving))
+
+        recepten_lijst.append(recept)
+
+    return recepten_lijst
+
 
 if __name__ == "__main__":
-    recept = Recept("Pasta pesto", "Een snelle en lekkere maaltijd.", 5, 20, 2)
+    recepten = ReceptenLezen('recepten.csv')
 
-    recept.VoegIngredientToe(Ingredient("Pasta", 200, "gram"))
-    recept.VoegIngredientToe(Ingredient("Pesto", 2, "eetlepels"))
-    recept.VoegIngredientToe(Ingredient("Parmezaanse kaas", 30, "gram"))
-
-    recept.VoegStapToe(Bereidingsstap(1, "Kook de pasta volgens de aanwijzingen."))
-    recept.VoegStapToe(Bereidingsstap(2, "Meng de pesto door de pasta."))
-    recept.VoegStapToe(Bereidingsstap(3, "Bestrooi met Parmezaanse kaas."))
-
-    recept.ToonRecept()
+    recepten[1].ToonRecept()
